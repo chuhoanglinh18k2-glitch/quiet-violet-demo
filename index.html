@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#131313" />
+    <title>Nhịp — Không gian công việc</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('nhip-theme') || 'dark'; } catch {}</script>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round" stroke-width="3"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20V8" stroke-linecap="round"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke-linecap="round"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 3h4m-8 4 1 14h10l1-14M10 11v6m4-6v6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.9 7.1L21 11l-7.1 1.9L12 20l-1.9-7.1L3 11l7.1-1.9L12 2Zm7 16 .6 1.4L21 20l-1.4.6L19 22l-.6-1.4L17 20l1.4-.6L19 18Z" stroke-linejoin="round"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <div class="qv-app">
+      <aside class="qv-sidebar" aria-label="Điều hướng chính">
+        <div class="qv-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Nhịp</span></div>
+        <nav class="nav-list" aria-label="Trang">
+          <button class="qv-nav" type="button" data-page="overview"><svg class="qv-nav__icon"><use href="#i-grid" /></svg>Tổng quan</button>
+          <button class="qv-nav" type="button" data-page="tasks"><svg class="qv-nav__icon"><use href="#i-list" /></svg>Công việc</button>
+          <button class="qv-nav" type="button" data-page="insights"><svg class="qv-nav__icon"><use href="#i-chart" /></svg>Phân tích</button>
+        </nav>
+        <div class="qv-sidebar__footer">
+          <button class="qv-nav theme-toggle" type="button"><svg class="qv-nav__icon theme-icon"><use href="#i-sun" /></svg><span class="theme-label">Chế độ sáng</span></button>
+          <p class="sidebar-note">Không gian nhỏ cho những việc quan trọng.</p>
+        </div>
+      </aside>
+
+      <header class="mobile-header">
+        <div class="mobile-header__top"><div class="qv-brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Nhịp</span></div><button class="mobile-theme theme-toggle" type="button" aria-label="Đổi chế độ sáng tối"><svg class="theme-icon"><use href="#i-sun" /></svg></button></div>
+        <nav class="mobile-nav" aria-label="Trang trên điện thoại">
+          <button type="button" data-page="overview">Tổng quan</button>
+          <button type="button" data-page="tasks">Công việc</button>
+          <button type="button" data-page="insights">Phân tích</button>
+        </nav>
+      </header>
+
+      <main class="qv-main" id="main"><div class="qv-page" id="page-content"></div></main>
+    </div>
+    <dialog class="qv-modal" id="app-dialog" aria-labelledby="dialog-title"></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
