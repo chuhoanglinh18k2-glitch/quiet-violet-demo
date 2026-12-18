@@ -9,3 +9,4 @@ python3 -m http.server 8765
 ```
 
 Mở `http://localhost:8765`. Công việc và lựa chọn giao diện được lưu trong `localStorage` của trình duyệt.
+hihiihihihih
